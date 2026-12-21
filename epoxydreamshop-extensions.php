@@ -9,7 +9,7 @@
  * License: GPLv2
  * Text Domain: epoxydreamshop
  * Domain Path: /languages/
- * Version: 1.0.1
+ * Version: 1.0.2
  */
 
 
@@ -17,7 +17,7 @@ namespace EpoxyDreamShop;
 
 
 
-define( 'EPOXYDREAMSHOP_VERSION' , '1.0.1' );
+define( 'EPOXYDREAMSHOP_VERSION' , '1.0.2' );
 define( 'EPOXYDREAMSHOP_PLUGIN_DIR' , untrailingslashit( plugin_dir_path( __FILE__ ) ) );
 define( 'EPOXYDREAMSHOP_PLUGIN_URI' , untrailingslashit( plugin_dir_url( __FILE__ ) ) );
 
