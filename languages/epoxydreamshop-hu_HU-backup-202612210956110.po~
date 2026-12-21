@@ -1,0 +1,180 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: EpoxyDreamShop Extensions\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-20 11:22+0000\n"
+"PO-Revision-Date: 2026-12-21 09:53+0000\n"
+"Last-Translator: \n"
+"Language-Team: Magyar\n"
+"Language: hu_HU\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Loco https://localise.biz/\n"
+"X-Loco-Version: 2.8.11; wp-7.1.5; php-8.2.30\n"
+"X-Domain: epoxydreamshop"
+
+#: admin/admin.php:93
+msgid "Account number"
+msgstr "Számlaszám"
+
+#: admin/template_functions.php:32
+msgid "Accountant"
+msgstr "Könyvelő"
+
+#. Szekció ID
+#: admin/admin.php:51
+msgid "Accountant of your Company"
+msgstr "Cég könyvelője"
+
+#: admin/admin.php:108
+msgid "Activity scope"
+msgstr "Tevékenységi kör"
+
+#: admin/admin.php:75 admin/admin.php:83 admin/admin.php:90
+msgid "Address"
+msgstr "Cím"
+
+#. Szekció ID
+#: admin/template_functions.php:31 admin/admin.php:44
+msgid "Bank Information"
+msgstr "Banki információk"
+
+#: admin/admin.php:92
+msgid "Beneficiary"
+msgstr "Kedvezményezett"
+
+#: admin/admin.php:94
+msgid "Comment section"
+msgstr "Megjegyzés rovat"
+
+#. Szekció ID
+#: admin/template_functions.php:30 admin/admin.php:58
+msgid "Company"
+msgstr "Cég"
+
+#: inc/defaults.php:17
+msgid "Default"
+msgstr "Alapbeállítás"
+
+#: admin/admin.php:74 admin/admin.php:82 admin/admin.php:89 admin/admin.php:102
+msgid "Email"
+msgstr "Email"
+
+#. Name of the plugin
+msgid "EpoxyDreamShop Extensions"
+msgstr ""
+
+#: admin/admin.php:100 admin/admin.php:113
+msgid "Facebook"
+msgstr ""
+
+#: admin/admin.php:109
+msgid "Hanging Time"
+msgstr "Nyitvatartási Idő"
+
+#: admin/admin.php:91
+msgid "Hanging time"
+msgstr "Nyitvatartási idő"
+
+#: admin/admin.php:106
+msgid "Headquarters"
+msgstr "Székhely"
+
+#. URI of the plugin
+#. Author URI of the plugin
+msgid "https://makaihenrik.hu/"
+msgstr ""
+
+#: admin/admin.php:107
+msgid "Location"
+msgstr "Telephely"
+
+#. Author of the plugin
+msgid "Makai Henrik"
+msgstr ""
+
+#: admin/admin.php:72 admin/admin.php:80 admin/admin.php:99
+msgid "Name"
+msgstr "Név"
+
+#: admin/admin.php:87
+msgid "Name of Bank"
+msgstr "Bank neve"
+
+#: inc/defaults.php:18
+msgid "New to old"
+msgstr "Régebbiek elöl"
+
+#: inc/defaults.php:19
+msgid "Old to new"
+msgstr "Újabbak elöl"
+
+#: admin/admin.php:73 admin/admin.php:81 admin/admin.php:88 admin/admin.php:103
+msgid "Phone"
+msgstr "Telefon"
+
+#: inc/template-functions.php:27
+msgctxt "placeholder"
+msgid "Search &hellip;"
+msgstr "Keresés ..."
+
+#: admin/template_functions.php:84
+msgid "Please enter the user details below:"
+msgstr ""
+
+#: inc/defaults.php:23
+msgid "Price high to low"
+msgstr "Ár: drágábbak elöl"
+
+#: inc/defaults.php:22
+msgid "Price low to high"
+msgstr "Ár: olcsóbbak elöl"
+
+#: admin/admin.php:104
+msgid "Register number"
+msgstr "Cégjegyzék szám"
+
+#: inc/template-functions.php:25
+msgid "Search Form"
+msgstr "Kereső form"
+
+#. Szekció ID
+#: admin/template_functions.php:33 admin/admin.php:65
+msgid "Settings"
+msgstr "Beállítások"
+
+#: inc/defaults.php:20
+msgid "Sort by Title (A-Z)"
+msgstr "Név szerint (A-Z)"
+
+#: inc/defaults.php:21
+msgid "Sort by Title (Z-A)"
+msgstr "Név szerint (Z-A)"
+
+#: admin/admin.php:95
+msgid "SWIFT"
+msgstr ""
+
+#: admin/admin.php:105
+msgid "Tax number"
+msgstr "Adószám"
+
+#: admin/admin.php:101
+msgid "Tiktok"
+msgstr ""
+
+#: admin/template_functions.php:29
+msgid "User"
+msgstr "Felhasználó"
+
+#. Szekció ID
+#: admin/admin.php:37
+msgid "User Information"
+msgstr "Felhasználói információk"
+
+#. Description of the plugin
+msgid "Wordpress extensions, custom elements and settings for Oxygen 6"
+msgstr ""
+"Wordpress kiterjesztés, egyéni elemek és beállítások Oxygen Builder-hoz"
