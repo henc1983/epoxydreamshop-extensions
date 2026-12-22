@@ -22,8 +22,6 @@ height: 3px;
 *::-webkit-scrollbar-corner { background-color: #f1f5f9; }
 *::-webkit-scrollbar-button { display: none; }
 
-/* Firefox: only a thumb and track colour and a width keyword. Kept inside @supports,
-   because Chrome and Edge 121+ ignore all the rules above once scrollbar-color is set. */
 @supports not selector(::-webkit-scrollbar) {
   * {
     scrollbar-width: thin;
@@ -104,22 +102,6 @@ select[name="epoxydreamshop-orderby"], select[name="epoxydreamshop-orderby"]:foc
     border-radius: var(--border-radius-sm);
 }
 
-.products-load-more a {
-  width: 250px;
-  text-decoration: none;
-  background-color: var(--light);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: row;
-  gap: 0.5em;
-  height: 40px;
-  border-radius: 40px;
-  margin-top: 4em;
-  margin-inline: auto;
-  box-shadow: 0 0 0 4px var(--accent);
-}
-
 .bars {
   height: .85em;
   width: 1em;
@@ -180,7 +162,7 @@ select[name="epoxydreamshop-orderby"], select[name="epoxydreamshop-orderby"]:foc
   opacity: 0;
 }
 
-.main-header form[role="search"] {
+form[role="search"] {
   display: flex;
   flex-direction: row;
   background: var(--white);
@@ -191,14 +173,14 @@ select[name="epoxydreamshop-orderby"], select[name="epoxydreamshop-orderby"]:foc
   width: 100%;
 }
 
-.main-header form[role="search"] .result-container.open {
+form[role="search"] .result-container.open {
   opacity: 1;
   transform: translateY(0);
   visibility: visible;
   pointer-events: auto;
 }
 
-.main-header form[role="search"] .result-container {
+form[role="search"] .result-container {
   position: absolute;
   top: calc(100% + 2px);
   left: 0;
@@ -215,33 +197,33 @@ select[name="epoxydreamshop-orderby"], select[name="epoxydreamshop-orderby"]:foc
   transition: all 250ms ease-in-out;
 }
 
-.main-header form[role="search"] .result-container ul {
+form[role="search"] .result-container ul {
   list-style: none;
   padding: 0;
 }
 
-.main-header form[role="search"]:focus-within {
+form[role="search"]:focus-within {
   box-shadow: 0 0 2px 2px var(--brand);
 }
 
-.main-header form[role="search"] *, .main-header form[role="search"] *:focus-visible {
+form[role="search"] *, form[role="search"] *:focus-visible {
   border: none;
   background: transparent;
   outline: none;
 }
 
-.main-header form[role="search"] input, .main-header form[role="search"] .submit-button {
+form[role="search"] input, form[role="search"] .submit-button {
   transition: height .25s linear;
   height: 40px;
   padding-inline: var(--space-3);
 }
 
-.main-header form[role="search"], .main-header form[role="search"] label, .main-header form[role="search"] label input {
+form[role="search"], form[role="search"] label, form[role="search"] label input {
   width: 100%;
 }
 
 
-.main-header form[role="search"] .search-product {
+form[role="search"] .search-product {
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -254,24 +236,24 @@ select[name="epoxydreamshop-orderby"], select[name="epoxydreamshop-orderby"]:foc
   
 }
 
-.main-header .search-product .search-title {
+form[role="search"] .search-product .search-title {
   font-size: inherit;
   font-weight: 400;
 }
 
-.main-header .search-product img {
+form[role="search"] .search-product img {
   flex-basis: 50px;
   height: 50px;
   aspect-ratio: 1;
   object-fit: cover;
 }
 
-.main-header .search-product .search-body {
+form[role="search"] .search-product .search-body {
   flex: 1;
   padding: var(--space-2);
 }
 
-.main-header .search-submit {
+form[role="search"] .search-submit {
   border: none;
   outline: none;
   height: var(--mobile-button-group-height, 44px);
@@ -286,6 +268,7 @@ select[name="epoxydreamshop-orderby"], select[name="epoxydreamshop-orderby"]:foc
   border-radius: 40px;
   margin-top: 1em;
 }
+
 .categories-megamenu__sidebar ul .category-card {
   display: flex;
   gap: .5em;
