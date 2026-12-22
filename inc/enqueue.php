@@ -46,12 +46,12 @@ function wp_enqueue_scripts() {
 function wp_enqueue_styles() {
 
     $style_dir = '/assets/styles';
+
     
     foreach ( glob( EPOXYDREAMSHOP_PLUGIN_DIR . "$style_dir/*.css") as $file ) {
         
         $key = basename( $file, '.css' );
         $style = basename( $file );
-
 
         wp_register_style( "epoxydreamshop-{$key}-style" , EPOXYDREAMSHOP_PLUGIN_URI . "$style_dir/$style" , [] , WP_DEBUG ? filemtime( EPOXYDREAMSHOP_PLUGIN_DIR . "$style_dir/$style" ) : EPOXYDREAMSHOP_VERSION );
         
@@ -59,5 +59,11 @@ function wp_enqueue_styles() {
 
     // wp_enqueue_style( 'epoxydreamshop-graphik-font-style' );
     wp_enqueue_style( 'epoxydreamshop-fontawesome-style' );
-    wp_enqueue_style( 'epoxydreamshop-epoxydreamshop-style' );
+
+    if( \EpoxyDreamShop\Functions\is_mobile() ) {
+        wp_enqueue_style( 'epoxydreamshop-epoxydreamshop-mobile-style' );
+    }
+    else {
+        wp_enqueue_style( 'epoxydreamshop-epoxydreamshop-style' );
+    }
 }

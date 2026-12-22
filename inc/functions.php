@@ -112,3 +112,47 @@ function get_cart_total() {
     // Returns the formatted cart total (includes currency symbol, taxes, shipping, and discounts)
     return WC()->cart->get_total();
 }
+
+
+
+
+function render_custom_oxy_minicart() {
+    ob_start();
+    ?>
+    <div class="custom-minicart-wrapper">
+        <?php if ( ! WC()->cart->is_empty() ) : ?>
+            <ul class="mc-items-list">
+                <?php foreach ( WC()->cart->get_cart() as $cart_item_key => $cart_item ) :
+                    $_product   = apply_filters( 'woocommerce_cart_item_product', $cart_item['data'], $cart_item, $cart_item_key );
+                    $product_id = apply_filters( 'woocommerce_cart_item_product_id', $cart_item['product_id'], $cart_item, $cart_item_key );
+
+                    if ( $_product && $_product->exists() && $cart_item['quantity'] > 0 ) :
+                        $product_name  = $_product->get_name();
+                        $thumbnail     = $_product->get_image( 'thumbnail' );
+                        $product_price = WC()->cart->get_product_price( $_product );
+                        $remove_url    = wc_get_cart_remove_url( $cart_item_key );
+                        ?>
+                        <li class="mc-item">
+                            <?php echo $thumbnail; ?>
+                            <div class="mc-details">
+                                <span class="mc-title"><?php echo esc_html( $product_name ); ?></span>
+                                <span class="mc-qty"><?php echo $cart_item['quantity']; ?> &times; <?php echo $product_price; ?></span>
+                            </div>
+                            <a href="<?php echo esc_url( $remove_url ); ?>" class="remove remove_from_cart_button mc-remove" data-product_id="<?php echo esc_attr( $product_id ); ?>" data-cart_item_key="<?php echo esc_attr( $cart_item_key ); ?>"><i class="far fa-trash"></i></a>
+                        </li>
+                    <?php endif; ?>
+                <?php endforeach; ?>
+            </ul>
+
+            <div class="mc-footer">
+                <div class="mc-actions">
+                    <a href="<?php echo esc_url( wc_get_cart_url() ); ?>" class="mc-btn bg-light-darker mini-cart-contents__go-to-cart-button mc-btn-cart">Irány a kosár oldal <i class="far fa-arrow-right-long"></i></a>
+                </div>
+            </div>
+        <?php else : ?>
+            <p class="mc-empty">A kosarad jelenleg üres.</p>
+        <?php endif; ?>
+    </div>
+    <?php
+    return ob_get_clean();
+}

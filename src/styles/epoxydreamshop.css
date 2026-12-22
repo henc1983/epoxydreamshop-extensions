@@ -294,62 +294,55 @@ form[role="search"] .search-submit {
  font-weight: 400;
 }
 
-.bars {
-  height: .85em;
-  width: 1em;
-  display: inline-block;
-  position: relative;
+.mc-items-list {
+  font-size: 12px;
+  list-style: none;
+  padding-left: 0;
+  max-height: 55vh;
+  overflow-y: scroll;
 }
 
-.bars .bar {
-  transition: width .25s linear;
-  position: absolute;
+.mc-items-list .mc-item {
   width: 100%;
-  height: 2px;
-  background: #fff;
-  left: 0;
-  transition: all .2s ease-in-out;
+  display: flex;
+  flex-wrap: nowrap;
+  flex-direction: row;
+  padding-block: var(--space-2);
+  gap: var(--space);
+  border-bottom: 1px solid var(--light-darker);
 }
 
-.bars .bar-1 {
-  top: 0;
+.mc-items-list .mc-item .remove.remove_from_cart_button.mc-remove {
+  height: 26px;
+  width: 26px;
+  align-self: center;
+  background-color: var(--light);
+  border-radius: var(--border-radius-pill);
+  box-shadow: 0 0 1px 1px var(--light-darker);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: var(--space-2);
 }
 
-.bars .bar-4 {
-  top: 100%;
+.mc-items-list .mc-item img {
+  height: 50px;
+  width: 50px;
+  aspect-ratio: 1/1;
+  object-fit: cover;
 }
 
-.bars .bar-2 , .bars .bar-3{
-  top: 50%;
-  left: -4px;
-  width: 50%;
-  opacity: 1;
+.mc-items-list .mc-item .mc-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space);
 }
 
-.bars .bar-3{
-  left: calc(-4px + 50%);
-}
-
-body.categories-megamenu-open .bars .bar-1, body.categories-megamenu-open .bars .bar-4 {
-  top: 50%;
-}
-
-body.categories-megamenu-open .bars .bar-1 {
-  rotate: 45deg;
-}
-
-body.categories-megamenu-open .bars .bar-4 {
-  rotate: -45deg;
-}
-
-body.categories-megamenu-open .bars .bar-2 {
-  left: -1.25em;
-}
-
-body.categories-megamenu-open .bars .bar-3 {
-  left: 1.25em;
-}
-
-body.categories-megamenu-open .bars .bar-2 , body.categories-megamenu-open .bars .bar-3{
-  opacity: 0;
+.mc-items-list .mc-item .mc-title {
+    font-size: inherit;
+    max-width: 25ch;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
