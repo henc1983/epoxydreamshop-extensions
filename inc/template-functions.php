@@ -194,5 +194,11 @@ function woocommerce_pagination( $class = '' ) {
 
 
 function empty_cart() {
-	echo \EpoxyDreamShop\Functions\empty_cart_html();
+	?>
+    <div class="mini-cart-contents__empty-cart">
+        <h3>Oops!</h3>
+        <p>Úgy néz ki, hogy üres a kosarad.</p>
+        <img class="empty-cart-image-attachment" src="<?php echo EPOXYDREAMSHOP_PLUGIN_URI . '/assets/images/empty-cart.png' ?>" alt="Empty Cart">
+    </div>
+    <?php
 }

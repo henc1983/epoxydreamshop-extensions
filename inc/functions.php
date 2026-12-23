@@ -16,23 +16,6 @@ function page_reload() {
 }
 
 
-
-
-function empty_cart_html() {
-    ob_start();
-    
-    ?>
-    <div class="mini-cart-contents__empty-cart">
-        <h3>Oops!</h3>
-        <p>Úgy néz ki, hogy üres a kosarad.</p>
-        <img class="empty-cart-image-attachment" src="<?php echo EPOXYDREAMSHOP_PLUGIN_URI . '/assets/images/empty-cart.png' ?>" alt="Empty Cart">
-    </div>
-    <?php
-    return ob_get_clean();
-}
-
-
-
 // Drop all trash from html code - good compress for inline js or css codes
 function compress_html( $code ) {
     $search = [
@@ -164,9 +147,13 @@ function render_custom_oxy_minicart() {
                     <a href="<?php echo esc_url( wc_get_cart_url() ); ?>" class="mc-btn bg-light-darker mini-cart-contents__go-to-cart-button mc-btn-cart">Irány a kosár oldal <i class="far fa-arrow-right-long"></i></a>
                 </div>
             </div>
-        <?php else :
-            EpoxyDreamShop\Functions\empty_cart_html();
-        endif; ?>
+        <?php else : ?>
+            <div class="mini-cart-contents__empty-cart">
+                <h3>Oops!</h3>
+                <p>Úgy néz ki, hogy üres a kosarad.</p>
+                <img class="empty-cart-image-attachment" src="<?php echo EPOXYDREAMSHOP_PLUGIN_URI . '/assets/images/empty-cart.png' ?>" alt="Empty Cart">
+            </div>
+        <?php endif; ?>
     </div>
     <?php
     return ob_get_clean();
