@@ -156,3 +156,19 @@ function render_custom_oxy_minicart() {
     <?php
     return ob_get_clean();
 }
+
+
+
+
+function empty_cart_html() {
+    ob_start();
+    
+    ?>
+    <div class="mini-cart-contents__empty-cart">
+        <h3>Oops!</h3>
+        <p>Úgy néz ki, hogy üres a kosarad.</p>
+        <img class="empty-cart-image-attachment" src="<?php echo EPOXYDREAMSHOP_PLUGIN_URI . '/assets/images/empty-cart.png' ?>" alt="Empty Cart">
+    </div>
+    <?php
+    return ob_end_clean();
+}

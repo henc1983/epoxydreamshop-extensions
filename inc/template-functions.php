@@ -34,18 +34,6 @@ function ajax_searchbar() {
 
 
 
-function empty_cart_image() {
-    ob_start();
-    ?>
-    <img class="empty-cart-image-attachment" src="<?php echo EPOXYDREAMSHOP_PLUGIN_URI . '/assets/images/empty-cart.png' ?>" alt="Empty Cart">
-    <?php
-    $out = ob_get_contents();
-    ob_end_clean();
-    echo $out;
-}
-
-
-
 
 function product_categories( $args , $sub = false ) {
     
@@ -200,4 +188,11 @@ function woocommerce_pagination( $class = '' ) {
     ) );
 
     echo '</nav>';
+}
+
+
+
+
+function empty_cart() {
+	echo \EpoxyDreamShop\Functions\empty_cart_html();
 }

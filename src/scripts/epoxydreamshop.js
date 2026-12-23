@@ -1,46 +1,11 @@
-import EpoxyDreamShopForms from "./components/forms";
-
-
-class LayoutForm extends EpoxyDreamShopForms {
-    constructor(elem) {
-        super(elem);
-
-        if(!elem) return;
-        
-        
-    }
-
-    radioBtnChange(e) {
-        this.radioBtns.forEach( (btn) => {
-            btn.classList.remove('checked');
-        });
-
-        const newBtn = e.target.closest('.radio-btn');
-        newBtn.classList.add('checked');
-
-        this.form.submit();
-    }
-}
-
-document.addEventListener('DOMContentLoaded', () => {
-
-    const layout = document.querySelector('.mex-view-layout');
-    const orderForm = document.querySelector('#woocommerce-ordering');
-
-    if(layout) {
-        new LayoutForm( layout );
-    }
-});
-
-
 (($)=>{
     let resizeTimer = null;
     let searchTimeout = null;
+    var fragmentRefreshTimer;
+    var isUpdatingFromMinicart = false;
     
     
     const $screenForm = $("form[id='epoxydreamshop-mediaquery-form']");
-    
-    const layout = document.querySelector('#epoxydreamshop-layout-form-wrapper');
 
     $.fn.onScrollContent = function(scroll, scrollDownOffset = 500, scrollUpOffset = 300) {
         return this.each(function(){
@@ -63,12 +28,23 @@ document.addEventListener('DOMContentLoaded', () => {
         let height = $('#main-header').height();
         $('#main-header, #main-header .main-header__megamenu-container').onScrollContent(scroll, height, height);     
     });
+
+
+
+    function triggerDebouncedFragmentRefresh() {
+        // Ha épp a mini-cartból történt a törlés, nem kell újra frissíteni a fragmenteket
+        if ( isUpdatingFromMinicart ) {
+            isUpdatingFromMinicart = false;
+            return;
+        }
+
+        clearTimeout(fragmentRefreshTimer);
+        fragmentRefreshTimer = setTimeout(function() {
+            $(document.body).trigger('wc_fragment_refresh');
+        }, 500);
+    }
     
-    $( '[data-close="modal"]' ).on( 'click' , function(){
-        
-    });
-
-
+    
     function executeAjaxSearch(term, $container) {
         $.ajax({
             url: wp_ajax_obj.ajax_url, // A WordPress AJAX elérési útja (lentebb írom, hogyan kell beállítani)
@@ -92,10 +68,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    if(layout) {
-        new LayoutForm( layout );
-    }
-    
     $( window ).on( 'resize' , function() {
 
         if (!$screenForm.length) return;
@@ -118,12 +90,6 @@ document.addEventListener('DOMContentLoaded', () => {
     $(document).keyup(function(e) {
       if (e.keyCode == 27) $('.open').removeClass('open');
     });
-
-
-    // $('[href="#"], [href=""]').on('click' , function(event){
-    //     event.stopImmediatePropagation();
-    //     event.preventDefault();
-    // } );
 
 
     $('.ajax-searchbar').on('input', '.search-field', function() {
@@ -165,5 +131,26 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
+    // 1. IRÁNY: Cart/Checkout -> Mini-cart frissítése (debounce-szal)
+    $(document.body).on('updated_cart_totals updated_checkout', function() {
+        triggerDebouncedFragmentRefresh();
+    });
+
+    // 2. IRÁNY: Mini-cart törlés -> Cart/Checkout oldal frissítése
+    $(document.body).on('removed_from_cart', function() {
+        isUpdatingFromMinicart = true;
+
+        // Ha a Kosár (Cart) oldalon vagyunk:
+        if ( $('form.woocommerce-cart-form').length > 0 ) {
+            // Ez a hivatalos WooCommerce esemény a kosár táblázat AJAX újratöltéséhez
+            $(document.body).trigger('wc_update_cart');
+        }
+
+        // Ha a Pénztár (Checkout) oldalon vagyunk:
+        if ( $('form.checkout').length > 0 ) {
+            // Ez frissíti a pénztár összesítő táblázatát és szállítási módjait
+            $(document.body).trigger('update_checkout');
+        }
+    });
 
 })(jQuery)
