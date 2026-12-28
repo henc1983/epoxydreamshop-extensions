@@ -29,7 +29,7 @@ height: 3px;
   }
 }
 
-body.modal-open {
+body.modal-open, body.overflow-hidden {
   overflow: hidden;
   pointer-events: none;
 }
@@ -310,7 +310,7 @@ ul.products li.product > a {
   flex: 1;
 }
 
-.breakdance .bde-wooproductslist-579-100.breakdance-woocommerce a.button.add_to_cart_button, .breakdance .bde-wooproductslist-579-100.breakdance-woocommerce a.product_type_external, .breakdance .bde-wooproductslist-579-100.breakdance-woocommerce a.button.product_type_grouped, .breakdance-woocommerce ul.products .button, .breakdance-woocommerce .single_add_to_cart_button, .breakdance-woocommerce ul.products .added_to_cart {
+a.button.add_to_cart_button, a.product_type_external, a.button.product_type_grouped, .breakdance-woocommerce ul.products .button, .single_add_to_cart_button, ul.products .added_to_cart {
   color: white;
   background: var(--brand-hover);
   outline: none;
