@@ -1,3 +1,7 @@
+#wpadminbar {
+  display: none!important;
+}
+
 *::-webkit-scrollbar {
 width: 3px;
 height: 3px;
@@ -269,9 +273,6 @@ ul.products li.product img.attachment-woocommerce_thumbnail, .attachment-woocomm
   scale: 1;
 }
 
-ul.products li.product:hover img.attachment-woocommerce_thumbnail {
-  scale: 1.1;
-}
 
 ul.products li.product .bde-woo-product-image {
   overflow: hidden;
@@ -280,11 +281,6 @@ ul.products li.product .bde-woo-product-image {
 
 ul.products li.product .woocommerce-product-message.outofstock {
   filter: grayscale(100%);
-}
-
-ul.products li.product:hover {
-  transform: translateY(calc(var(--space) * -1 ));
-  box-shadow: 0 0 24px 0 color-mix(in srgb, var(--brand), transparent );
 }
 
 ul.products li.product {
